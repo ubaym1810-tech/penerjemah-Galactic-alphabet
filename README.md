@@ -1,0 +1,1 @@
+# penerjemah-Galactic-alphabet
