@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galactic Translator Universal</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080914;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 30px 15px;
+  text-align: center;
+  background: linear-gradient(135deg,#21104b,#10152e,#36145c);
+  border-bottom: 1px solid #7042a8;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #dfc5ff;
+}
+
+header p {
+  color: #aaa2c5;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 16px;
+}
+
+.status {
+  padding: 13px;
+  background: #17152c;
+  border: 1px solid #44336c;
+  border-radius: 12px;
+  text-align: center;
+  color: #c5a6ff;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: #141526;
+  border: 1px solid #302d4d;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: #d9c2ff;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+select, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #090b19;
+  border: 1px solid #393451;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+textarea {
+  height: 125px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.output {
+  min-height: 125px;
+  padding: 15px;
+  background: #090b19;
+  border: 1px solid #393451;
+  border-radius: 10px;
+  color: #e0c5ff;
+  font-size: 20px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 7px;
+  background: #50318b;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .7;
+}
+
+.main {
+  background: linear-gradient(135deg,#8546df,#4933a3);
+}
+
+.gray {
+  background: #29283e;
+}
+
+.red {
+  background: #73324e;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.info {
+  font-size: 11px;
+  color: #aaa5bc;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 11px;
+  color: #827a9d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ GALACTIC ✦</div>
+  <p>UNIVERSAL TRANSLATOR SYSTEM</p>
+</header>
+
+<div class="container">
+
+  <div class="status">
+    ✨ GALACTIC SYSTEM READY
+  </div>
+
+  <div class="card">
+    <h3>⚙️ PENGATURAN</h3>
+
+    <select id="language">
+      <option value="id-ID">Indonesia</option>
+      <option value="en-US">English</option>
+      <option value="ja-JP">Japanese</option>
+      <option value="ko-KR">Korean</option>
+      <option value="zh-CN">Chinese</option>
+      <option value="ar-SA">Arabic</option>
+      <option value="ru-RU">Russian</option>
+      <option value="fr-FR">French</option>
+      <option value="de-DE">German</option>
+      <option value="es-ES">Spanish</option>
+      <option value="pt-BR">Portuguese</option>
+      <option value="hi-IN">Hindi</option>
+    </select>
+
+    <select id="mode">
+      <option value="standard">Standard Galactic Alphabet</option>
+      <option value="reverse">Galactic ke teks biasa</option>
+      <option value="rune">Mystery Rune</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>📝 INPUT TULISAN</h3>
+
+    <textarea id="input" placeholder="Tulis kalimat di sini..."></textarea>
+
+    <div class="buttons">
+      <button class="main" onclick="translateText()">
+        ✦ CONVERT
+      </button>
+
+      <button class="gray" onclick="startMic()">
+        🎙 MIKROFON
+      </button>
+
+      <button class="gray" onclick="clearAll()">
+        HAPUS
+      </button>
+
+      <button class="gray" onclick="switchMode()">
+        🔄 TUKAR
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌌 HASIL TRANSLATOR</h3>
+
+    <div class="output" id="output">
+      Hasil akan tampil di sini...
+    </div>
+
+    <div class="buttons">
+      <button class="main" onclick="copyText()">
+        📋 COPY
+      </button>
+
+      <button class="gray" onclick="speakText()">
+        🔊 SPEAK
+      </button>
+
+      <button class="red" onclick="stopVoice()">
+        ⏹ STOP
+      </button>
+
+      <button class="gray" onclick="saveText()">
+        💾 SAVE TXT
+      </button>
+    </div>
+
+    <p class="info">
+      Standard Galactic memakai pemetaan huruf A-Z.
+      Bahasa dengan sistem tulisan lain menggunakan
+      kode Unicode agar karakter aslinya dapat dipulihkan.
+      Mystery Rune merupakan mode dekoratif.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>👽 TENTANG GALACTIC</h3>
+    <p class="info">
+      Galactic Translator Universal adalah alat
+      konversi tulisan menjadi simbol.
+      Sistem ini bukan penerjemah arti bahasa.
+      Pembaca suara menggunakan bahasa asli.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  GALACTIC TRANSLATOR UNIVERSAL<br>
+  VERSION 2.0
+</footer>
+
+<script>
+
+// GALACTIC ALPHABET
+
+var alphabet = {
+ a:"ᔑ", b:"ʖ", c:"ᓵ", d:"↸",
+ e:"ᒷ", f:"⎓", g:"⊣", h:"⍑",
+ i:"╎", j:"⋮", k:"ꖌ", l:"ꖎ",
+ m:"ᒲ", n:"リ", o:"𝙹", p:"!¡",
+ q:"ᑑ", r:"∷", s:"ᓭ", t:"ℸ",
+ u:"⚍", v:"⍊", w:"∴", x:"̇/",
+ y:"||", z:"⨅"
+};
+
+var reverse = {};
+
+for (var key in alphabet) {
+ reverse[alphabet[key]] = key;
+}
+
+// ENCODE TEXT
+
+/** @param {string} text */
+function encode(text) {
+  var result = "";
+
+  for (var i = 0; i < text.length; i++) {
+    var char = text.charAt(i);
+    var lower = char.toLowerCase();
+
+    if (alphabet[lower]) {
+      result += alphabet[lower];
+    } else {
+      result += char;
+    }
+  }
+
+  return result;
+}
+
+// DECODE TEXT
+/** @param {string} text */
+function decode(text) {
+ var result = "";
+ var i = 0;
+
+ while (i < text.length) {
+  var token = text.slice(i).match(/^⟦([0-9a-fA-F]+)⟧/);
+
+  if (token) {
+   var code = parseInt(token[1],16);
+
+   if (code <= 1114111 &&
+       !(code >= 55296 && code <= 57343)) {
+    result += String.fromCodePoint(code);
+   } else {
+    result += token[0];
+   }
+
+   i += token[0].length;
+   continue;
+  }
+
+  var symbols = Object.keys(reverse);
+  var found = false;
+
+  symbols.sort(function(a,b) {
+   return b.length - a.length;
+  });
+
+  for (var j = 0; j < symbols.length; j++) {
+   var symbol = symbols[j];
+
+   if (text.slice(i,i + symbol.length) === symbol) {
+    result += reverse[symbol];
+    i += symbol.length;
+    found = true;
+    break;
+   }
+  }
+
+  if (!found) {
+   result += text.charAt(i);
+   i++;
+  }
+ }
+
+ return result;
+}
+
+// MYSTERY RUNE
+/** @param {string} text */
+function rune(text) {
+ var symbols = [
+  "ᛉ","ᚨ","ᚱ","ᛟ","ᚷ","ᚾ",
+  "ᛞ","ᛃ","ᛇ","ᚺ","ᚲ","ᛒ",
+  "ᛗ","ᛏ","ᛖ","ᛚ","ᚹ","ᚦ",
+  "ᚠ","ᚢ","ᛁ","ᛜ","ᛞ","ᛋ",
+  "ᛟ","ᛏ"
+ ];
+
+ var result = "";
+
+ for (var char of text.toLowerCase()) {
+  if (char >= "a" && char <= "z") {
+   result += symbols[char.charCodeAt(0)-97];
+  } else {
+   result += char;
+  }
+ }
+
+ return result;
+}
+
+// MAIN CONVERTER
+
+function translateText() {
+ var input = document.getElementById("input").value;
+ var mode = document.getElementById("mode").value;
+ var output = document.getElementById("output");
+
+ if (!input.trim()) {
+  output.textContent = "Masukkan tulisan terlebih dahulu!";
+  return;
+ }
+
+ if (mode === "reverse") {
+  output.textContent = decode(input);
+ } else if (mode === "rune") {
+  output.textContent = rune(input);
+ } else {
+  output.textContent = encode(input);
+ }
+}
+
+// COPY
+
+function copyText() {
+ var text = document.getElementById("output").textContent;
+ var area = document.createElement("textarea");
+
+ area.value = text;
+ document.body.appendChild(area);
+ area.select();
+
+ try {
+  if (navigator.clipboard && window.isSecureContext) {
+  navigator.clipboard.writeText(text)
+    .then(function() {
+      alert("Berhasil disalin!");
+    })
+    .catch(function() {
+      alert("Gagal menyalin tulisan.");
+    });
+} else {
+  alert("Clipboard tidak didukung. Salin secara manual.");
+}
+  alert("Tulisan berhasil disalin!");
+ } catch(e) {
+  alert("Silakan salin secara manual.");
+ }
+
+ document.body.removeChild(area);
+}
+
+// MICROPHONE
+
+var mic = null;
+
+function startMic() {
+ var Speech =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+ if (!Speech) {
+  alert("Browser tidak mendukung mikrofon.");
+  return;
+ }
+
+ mic = new Speech();
+ mic.lang = document.getElementById("language").value;
+ mic.continuous = false;
+ mic.interimResults = false;
+
+ /** @param {any} event */mic.onresult = function(event) {
+  document.getElementById("input").value =
+   event.results[0][0].transcript;
+
+  translateText();
+ };
+
+ mic.onerror = function() {
+  alert("Mikrofon gagal. Periksa izinnya.");
+ };
+
+ mic.start();
+}
+
+// SPEAK
+
+function speakText() {
+ var text = document.getElementById("input").value;
+
+ if (!text.trim()) {
+  alert("Belum ada teks.");
+  return;
+ }
+
+ if (!window.speechSynthesis) {
+  alert("Suara tidak didukung browser.");
+  return;
+ }
+
+ window.speechSynthesis.cancel();
+
+ var speech = new SpeechSynthesisUtterance(text);
+ speech.lang = document.getElementById("language").value;
+ speech.rate = 0.9;
+
+ window.speechSynthesis.speak(speech);
+}
+
+// STOP
+
+function stopVoice() {
+ if (window.speechSynthesis) {
+  window.speechSynthesis.cancel();
+ }
+
+ if (mic) {
+  mic.stop();
+ }
+}
+
+// CLEAR
+
+function clearAll() {
+ document.getElementById("input").value = "";
+ document.getElementById("output").textContent =
+  "Hasil akan tampil di sini...";
+}
+
+// SWITCH
+
+function switchMode() {
+ var mode = document.getElementById("mode");
+ var output = document.getElementById("output");
+
+ if (mode.value === "reverse") {
+  mode.value = "standard";
+ } else {
+  if (output.textContent !== "Hasil akan tampil di sini...") {
+   document.getElementById("input").value =
+    output.textContent;
+  }
+
+  mode.value = "reverse";
+ }
+
+ translateText();
+}
+
+// SAVE
+
+function saveText() {
+ var text = document.getElementById("output").textContent;
+
+ if (!text.trim()) return;
+
+ var blob = new Blob([text], {
+  type: "text/plain;charset=utf-8"
+ });
+
+ var url = URL.createObjectURL(blob);
+ var link = document.createElement("a");
+
+ link.href = url;
+ link.download = "galactic.txt";
+ link.click();
+
+ setTimeout(function() {
+  URL.revokeObjectURL(url);
+ },1000);
+}
+
+</script>
+
+</body>
+</html>
